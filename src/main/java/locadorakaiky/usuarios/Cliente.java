@@ -1,17 +1,22 @@
-package locadorakaiky;
+package locadorakaiky.usuarios;
 
 public class Cliente {
 
     private String nome;
+    private int id;
     private String cpf;
     private String telefone;
     private String email;
 
-    public Cliente(String nome, String cpf, String telefone, String email) {
+    public Cliente(String nome, String cpf, String telefone, String email, int id) {
         this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
         this.email = email;
+        this.id = id;
+    }
+    public int getId(){
+        return id;
     }
 
     public String getNome() {
@@ -29,4 +34,5 @@ public class Cliente {
     public String getEmail() {
         return email;
     }
+
 }

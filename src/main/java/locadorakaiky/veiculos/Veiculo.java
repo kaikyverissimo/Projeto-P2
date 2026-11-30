@@ -15,6 +15,7 @@ public  abstract class Veiculo {
         this.modelo = modelo;
         this.placa = placa;
         this.ano = ano;
+        this.disponivel = disponivel;
     }
 
     public String getMarca() {

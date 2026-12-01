@@ -36,7 +36,7 @@ public class ConsultaVeiculoService {
     public List<Veiculo> listarPorDisponibilidade(boolean disponivel) {
         List<Veiculo> resultado = new ArrayList<>();
         for (Veiculo v : veiculos) {
-            if (v.isDisponivel() != disponivel) {
+            if (v.isDisponivel() == disponivel) {
                 resultado.add(v);
             }
         }

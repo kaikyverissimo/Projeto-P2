@@ -6,7 +6,7 @@
 **Professor:** Victor Ferreira  
 **Grupo:** Grupo 5
 
-> **Repositório-modelo.** Substitua os campos entre colchetes, registre as decisões reais do grupo e implemente o projeto. Este modelo não contém a solução do sistema.
+> Repositório-modelo. Substitua os campos entre colchetes, registre as decisões reais do grupo e implemente o projeto. Este modelo não contém a solução do sistema.
 
 ## 1. Identificação e prazos
 
@@ -30,10 +30,11 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 | Integrante | GitHub | Responsabilidades planejadas | Entregas efetivamente realizadas | Evidências (commits/PRs) |
 |---|---|---|---|---|
-| [Kaiky Veríssimo Ferreira] | [@https://github.com/kaikyverissimo] | [Ex.: RF 1-7] | [Preencher após implementação] | [Links para commits/PRs] |
-| [Kleber Lourenço Ferreira Machado] | [@https://github.com/klferreiraM] | [Ex.:] | [Preencher após implementação] | [Links para commits/PRs] |
-| [Isaque Alves Pereira] | [@https://github.com/isaquealves-glitch] | [Ex.:] | [Preencher após implementação] | [Links para commits/PRs] |
-| [Antônio Emanuel Silva Rodrigues] | [@https://github.com/AntonioEmanuel] | [Ex.:] | [Preencher após implementação] | [Links para commits/PRs] |
+| Kaiky Veríssimo Ferreira | https://github.com/kaikyverissimo | RF 1-7 | Estruturação e integração do sistema de locação; implementação e organização das funcionalidades de gerenciamento do sistema e integração das classes. | `[commit/PR da contribuição]` |
+| Kleber Lourenço Ferreira Machado | https://github.com/klferreiraM | RF 3-4 | Implementação das funcionalidades de consulta de veículos e registro de locações, incluindo validações de disponibilidade e quantidade de dias. | `[commit/PR da contribuição]` |
+| Isaque Alves Pereira | https://github.com/isaquealves-glitch | RF 6 | Implementação/participação na funcionalidade de encerramento e devolução de locações. | `[commit/PR da contribuição]` |
+| Antônio Emanuel Silva Rodrigues | https://github.com/AntonioEmanuel | RF 1-2 | Implementação do cadastro de clientes e veículos, incluindo validação de CPF e placa duplicados. | `[commit/PR da contribuição]` |
+| Arthur | https://github.com/arthurstenorio-tech | RF 5 | Implementação das regras de cálculo polimórfico dos valores de locação para carros e motocicletas. | `[commit/PR da contribuição]` |
 
 > Ajuste a quantidade de linhas ao número real de integrantes. **Planejamento não equivale a comprovação de autoria.** A avaliação individual considerará as alterações efetivas e a capacidade de explicá-las. A distribuição acima é apenas ilustrativa; não há obrigação de manter essas atribuições.
 
@@ -41,29 +42,33 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 | Data | Decisão ou redistribuição | Responsáveis | Evidência |
 |---|---|---|---|
-| [dd/mm] | [Decisão tomada pelo grupo] | [@usuario] | [Issue, PR ou commit] |
+| 23/11/2026 | Definição inicial da divisão dos requisitos funcionais entre os integrantes do grupo. | @kaikyverissimo, @klferreiraM, @isaquealves-glitch, @AntonioEmanuel, @arthurstenorio-tech | `[commit/PR referente à divisão]` |
+| 28/11/2026 | Implementação das classes relacionadas ao cadastro de clientes e veículos. | @AntonioEmanuel | `[commit referente às classes Cliente, Veiculo, Carro e Moto]` |
+| 30/11/2026 | Implementação e organização do gerenciamento geral do sistema de locação. | @kaikyverissimo | `[commit referente ao SistemaLocacao]` |
+| 01/12/2026 | Implementação e organização das funcionalidades de consulta e locação. | @klferreiraM | `[commit referente à ConsultaVeiculoService e LocacaoService]` |
+| 01/12/2026 | Revisão das funcionalidades existentes e identificação das pendências relacionadas à devolução e consulta de locações. | Grupo 5 | `[commit/PR da revisão]` |
 
 ## 4. Funcionalidades obrigatórias
 
 Atualizar o status somente após implementar e verificar cada requisito.
 
-- [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
-- [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
-- [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
-- [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
-- [ ] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
+- [x] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
+- [x] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
+- [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
+- [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
+- [x] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
 - [ ] **RF06** — Devolução e liberação do veículo.
 - [ ] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
 
-- [ ] Classes, objetos, métodos e construtores.
-- [ ] Encapsulamento, validação de estado e uso pertinente de `this`.
-- [ ] Herança entre tipos de veículos.
-- [ ] Classe abstrata e método abstrato.
-- [ ] Sobrescrita e polimorfismo em operação efetiva.
+- [x] Classes, objetos, métodos e construtores.
+- [x] Encapsulamento, validação de estado e uso pertinente de `this`.
+- [x] Herança entre tipos de veículos.
+- [x] Classe abstrata e método abstrato.
+- [x] Sobrescrita e polimorfismo em operação efetiva.
 - [ ] Interface Java declarada com `interface` e implementada com `implements`.
-- [ ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
+- [x] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
 
@@ -76,43 +81,68 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 | Item | Escolha do grupo |
 |---|---|
-| Versão do JDK | [informar] |
-| IDE | [informar] |
-| Organização de pacotes | [informar] |
-| Biblioteca ou gerenciador de dependências (se houver) | [informar] |
-| Banco de dados (se houver) | [informar] |
-| Interface gráfica (se houver) | [informar] |
+| Versão do JDK | Java `[informar versão utilizada]` |
+| IDE | `[informar IDE utilizada]` |
+| Organização de pacotes | Organização por responsabilidade |
+| Biblioteca ou gerenciador de dependências (se houver) | Não utilizado |
+| Banco de dados (se houver) | Não utilizado |
+| Interface gráfica (se houver) | Não utilizada |
 
 Estrutura proposta (pode ser adaptada):
 
 ```text
 .
-├── README.md                        # apresentação, equipe e evidências
-├── CONTRIBUTING.md                  # padrão de commits e colaboração
-├── .gitignore                       # arquivos que não devem ser enviados
-├── .github/
-│   └── pull_request_template.md     # roteiro opcional de revisão
-├── src/                             # código Java implementado pelo grupo
+├── README.md
+├── src/
+│   └── locadorakaiky/
+│       ├── Main.java
+│       ├── consulta/
+│       │   └── ConsultaVeiculoService.java
+│       ├── excecoes/
+│       │   ├── DiasInvalidosException.java
+│       │   ├── VeiculoIndisponivelException.java
+│       │   └── VeiculoNaoEncontradoException.java
+│       ├── locacoes/
+│       │   ├── Locacao.java
+│       │   └── LocacaoService.java
+│       ├── sistema/
+│       │   └── SistemaLocacao.java
+│       ├── usuarios/
+│       │   └── Cliente.java
+│       └── veiculos/
+│           ├── Carro.java
+│           ├── Moto.java
+│           └── Veiculo.java
 ├── docs/
-│   ├── MODELAGEM.md                 # classes e relações
-│   └── CASOS_DE_TESTE.md            # verificações manuais
-└── database/                        # scripts somente se fizer o bônus JDBC
+└── database/
 ```
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** [versão do Java, dependências e eventuais configurações].
+**Pré-requisitos:** Java JDK instalado e uma IDE compatível com projetos Java.
 
-**Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
-**Passo 2:** [comando ou procedimento exato para executar].  
-**Passo 3:** [exemplo de uso com dados fictícios].
+**Passo 1:** Importar o projeto na IDE e verificar a estrutura do pacote `locadorakaiky`.
+
+**Passo 2:** Compilar o projeto utilizando a opção de compilação da IDE ou o compilador Java.
+
+**Passo 3:** Executar a classe `Main`, localizada no pacote `locadorakaiky`.
+
+Atualmente, a classe `Main` apresenta a mensagem inicial do sistema. A integração de todas as funcionalidades ao fluxo principal de execução ainda está em desenvolvimento.
 
 > Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
 
 ## 8. Casos de teste e limitações
 
-Os cenários e resultados estão em [`docs/CASOS_DE_TESTE.md`](docs/CASOS_DE_TESTE.md).  
-**Limitações conhecidas:** [descrever ou indicar “nenhuma identificada após os testes realizados”].
+Os cenários e resultados estão em [`docs/CASOS_DE_TESTE.md`](docs/CASOS_DE_TESTE.md).
+
+**Limitações conhecidas:**
+
+- A funcionalidade de devolução ainda precisa liberar o veículo para novas locações.
+- A consulta específica das locações ainda precisa ser implementada.
+- A classe `Main` ainda não apresenta um fluxo completo de utilização do sistema.
+- Não há banco de dados ou persistência entre execuções.
+- Não há interface gráfica.
+- Ainda não foi implementada uma interface Java utilizando `interface` e `implements`.
 
 ## 9. Histórico de colaboração
 
@@ -120,6 +150,10 @@ Padrão obrigatório sugerido para as mensagens: **Conventional Commits**, detal
 
 ```text
 feat(veiculos): implementa cadastro com validacao de placa
+feat(clientes): implementa cadastro com validacao de cpf
+feat(consulta): implementa consulta de veiculos
+feat(locacao): implementa registro de locacao
+feat(calculo): implementa calculo polimorfico
 fix(locacao): impede locacao de veiculo indisponivel
 docs(readme): registra responsabilidades e instrucoes de execucao
 refactor(calculo): separa regras de carros e motos

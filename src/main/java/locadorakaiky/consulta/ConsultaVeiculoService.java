@@ -1,7 +1,9 @@
-package locadorakaiky.servicos;
+package locadorakaiky.consulta;
 
 import java.util.ArrayList;
 import java.util.List;
+import locadorakaiky.excecoes.VeiculoIndisponivelException;
+import locadorakaiky.veiculos.Veiculo;
 
 /**
  * RF03 — Listagem e consulta de veículos por placa e disponibilidade.
@@ -34,25 +36,25 @@ public class ConsultaVeiculoService {
     public List<Veiculo> listarPorDisponibilidade(boolean disponivel) {
         List<Veiculo> resultado = new ArrayList<>();
         for (Veiculo v : veiculos) {
-            if (v.isDisponivel() == disponivel) {
+            if (v.isDisponivel() != disponivel) {
                 resultado.add(v);
             }
         }
         return resultado;
     }
 
-    /** Busca pela placa; ignora maiúsculas/minúsculas, espaços e hífen (abc-1234 = ABC1234). */
-    public Veiculo buscarPorPlaca(String placa) throws VeiculoNaoEncontradoException {
+   
+    public Veiculo buscarPorPlaca(String placa) throws VeiculoIndisponivelException {
         String procurada = normalizar(placa);
         for (Veiculo v : veiculos) {
             if (normalizar(v.getPlaca()).equals(procurada)) {
                 return v;
             }
         }
-        throw new VeiculoNaoEncontradoException(placa);
+        throw new VeiculoIndisponivelException(placa);
     }
 
-    public boolean estaDisponivel(String placa) throws VeiculoNaoEncontradoException {
+    public boolean estaDisponivel(String placa) throws VeiculoIndisponivelException {
         return buscarPorPlaca(placa).isDisponivel();
     }
 

@@ -2,7 +2,7 @@ package locadorakaiky.consulta;
 
 import java.util.ArrayList;
 import java.util.List;
-import locadorakaiky.excecoes.VeiculoIndisponivelException;
+import locadorakaiky.excecoes.VeiculoNaoEncontradoException;
 import locadorakaiky.veiculos.Veiculo;
 
 /**
@@ -44,17 +44,17 @@ public class ConsultaVeiculoService {
     }
 
    
-    public Veiculo buscarPorPlaca(String placa) throws VeiculoIndisponivelException {
+    public Veiculo buscarPorPlaca(String placa) throws VeiculoNaoEncontradoException {
         String procurada = normalizar(placa);
         for (Veiculo v : veiculos) {
             if (normalizar(v.getPlaca()).equals(procurada)) {
                 return v;
             }
         }
-        throw new VeiculoIndisponivelException(placa);
+        throw new VeiculoNaoEncontradoException(placa);
     }
 
-    public boolean estaDisponivel(String placa) throws VeiculoIndisponivelException {
+    public boolean estaDisponivel(String placa) throws VeiculoNaoEncontradoException {
         return buscarPorPlaca(placa).isDisponivel();
     }
 

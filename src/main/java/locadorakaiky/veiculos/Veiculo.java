@@ -40,7 +40,7 @@ public  abstract class Veiculo {
         return disponivel;
     }
     public void setDisponivel(boolean disponivel){
-        this.disponivel=true;
+        this.disponivel=disponivel;
     }
     public abstract double calcularValorLocacao(int dias);
 

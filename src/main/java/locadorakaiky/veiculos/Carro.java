@@ -8,7 +8,7 @@ public class Carro extends Veiculo {
     public double calcularValorLocacao(int dias) {
     double valor = getValorDiaria()* dias+40;
 
-    if (dias > 7){
+    if (dias >= 7){
         valor = valor * 0.90;
     }
         return valor;

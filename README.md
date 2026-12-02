@@ -47,6 +47,8 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 | 30/11/2026 | Implementação e organização do gerenciamento geral do sistema de locação. | @kaikyverissimo | `[commit referente ao SistemaLocacao]` |
 | 01/12/2026 | Implementação e organização das funcionalidades de consulta e locação. | @klferreiraM | `[commit referente à ConsultaVeiculoService e LocacaoService]` |
 | 01/12/2026 | Revisão das funcionalidades existentes e identificação das pendências relacionadas à devolução e consulta de locações. | Grupo 5 | `[commit/PR da revisão]` |
+| 02/12/2026 | Finalização: interface `Calculavel`, correção do cálculo do carro, integração da devolução e da consulta de locações ao `SistemaLocacao`, menu interativo no `Main`, `Demonstracao` e documentação. | Kaiky | `[commit/PR da revisão]` |
+
 
 ## 4. Funcionalidades obrigatórias
 
@@ -57,8 +59,8 @@ Atualizar o status somente após implementar e verificar cada requisito.
 - [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
 - [x] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
-- [ ] **RF06** — Devolução e liberação do veículo.
-- [ ] **RF07** — Consulta de locações com valor e situação.
+- [x] **RF06** — Devolução e liberação do veículo.
+- [x] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
 
@@ -67,7 +69,7 @@ Atualizar o status somente após implementar e verificar cada requisito.
 - [x] Herança entre tipos de veículos.
 - [x] Classe abstrata e método abstrato.
 - [x] Sobrescrita e polimorfismo em operação efetiva.
-- [ ] Interface Java declarada com `interface` e implementada com `implements`.
+- [x] Interface Java declarada com `interface` e implementada com `implements`.
 - [x] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
@@ -93,43 +95,66 @@ Estrutura proposta (pode ser adaptada):
 ```text
 .
 ├── README.md
+├── CONTRIBUTING.md
 ├── src/
-│   └── locadorakaiky/
-│       ├── Main.java
-│       ├── consulta/
-│       │   └── ConsultaVeiculoService.java
-│       ├── excecoes/
-│       │   ├── DiasInvalidosException.java
-│       │   ├── VeiculoIndisponivelException.java
-│       │   └── VeiculoNaoEncontradoException.java
-│       ├── locacoes/
-│       │   ├── Locacao.java
-│       │   └── LocacaoService.java
-│       ├── sistema/
-│       │   └── SistemaLocacao.java
-│       ├── usuarios/
-│       │   └── Cliente.java
-│       └── veiculos/
-│           ├── Carro.java
-│           ├── Moto.java
-│           └── Veiculo.java
+│   └── main/
+│       └── java/
+│           └── locadorakaiky/
+│               ├── Main.java                    (menu interativo)
+│               ├── Demonstracao.java            (demonstração automática)
+│               ├── consulta/
+│               │   └── ConsultaVeiculoService.java
+│               ├── devolucao/
+│               │   └── DevolucaoService.java
+│               ├── excecoes/
+│               │   ├── DiasInvalidosException.java
+│               │   ├── RegraNegocioException.java
+│               │   ├── VeiculoIndisponivelException.java
+│               │   └── VeiculoNaoEncontradoException.java
+│               ├── locacoes/
+│               │   ├── Locacao.java
+│               │   └── LocacaoService.java
+│               ├── sistema/
+│               │   └── SistemaLocacao.java
+│               ├── usuarios/
+│               │   └── Cliente.java
+│               └── veiculos/
+│                   ├── Calculavel.java          (interface)
+│                   ├── Carro.java
+│                   ├── Moto.java
+│                   └── Veiculo.java             (classe abstrata)
 ├── docs/
-└── database/
+│   ├── MODELAGEM.md
+│   └── CASOS\_DE\_TESTE.md
+└── database/                                    (não utilizada)
 ```
+
 
 ## 7. Como compilar e executar
 
 **Pré-requisitos:** Java JDK instalado e uma IDE compatível com projetos Java.
 
-**Passo 1:** Importar o projeto na IDE e verificar a estrutura do pacote `locadorakaiky`.
+**Passo 1:** Clonar o repositório: `git clone https://github.com/kaikyverissimo/Projeto-P2.git`
 
-**Passo 2:** Compilar o projeto utilizando a opção de compilação da IDE ou o compilador Java.
+**Passo 2:** Abrir a pasta do projeto no IntelliJ.
 
-**Passo 3:** Executar a classe `Main`, localizada no pacote `locadorakaiky`.
+**Passo 3:** Abrir `src/main/java/locadorakaiky/Main.java` e executar o método `main`. O sistema abre um menu no console. (Optamos por não fazer interface visual por falta de conhecimento!)
 
-Atualmente, a classe `Main` apresenta a mensagem inicial do sistema. A integração de todas as funcionalidades ao fluxo principal de execução ainda está em desenvolvimento.
+**Passo 4:** Para ver uma demonstração automática de todas as funcionalidades, executar o `main` da classe `Demonstracao`.
 
-> Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
+Menu do `Main`:
+```text
+1 - Cadastrar cliente
+2 - Cadastrar veículo
+3 - Listar todos os veículos
+4 - Listar veículos disponíveis
+5 - Consultar veículo por placa
+6 - Registrar locação
+7 - Devolver veículo
+8 - Consultar locações
+0 - Sair
+```
+Para uma locação, cadastre antes um cliente (opção 1) e um veículo (opção 2). A locação (opção 6) usa o CPF do cliente e a placa do veículo. Use apenas dados fictícios.
 
 ## 8. Casos de teste e limitações
 
@@ -137,12 +162,13 @@ Os cenários e resultados estão em [`docs/CASOS_DE_TESTE.md`](docs/CASOS_DE_TES
 
 **Limitações conhecidas:**
 
-- A funcionalidade de devolução ainda precisa liberar o veículo para novas locações.
-- A consulta específica das locações ainda precisa ser implementada.
-- A classe `Main` ainda não apresenta um fluxo completo de utilização do sistema.
-- Não há banco de dados ou persistência entre execuções.
-- Não há interface gráfica.
-- Ainda não foi implementada uma interface Java utilizando `interface` e `implements`.
+- Os dados ficam apenas em memória e são perdidos ao encerrar o programa (não há banco de dados nem persistência).
+- Não há interface gráfica; a interação é pelo console.
+- O CPF é validado apenas pelo formato (11 dígitos, não todos iguais), sem cálculo dos dígitos verificadores.
+- A placa deve seguir o formato `ABC1234` ou `ABC1D23`.
+- O valor da locação é calculado no momento do registro, pela quantidade de dias informada; a devolução não recalcula o valor.
+- Não é possível editar ou excluir clientes, veículos e locações.
+- Não há testes automatizados; a verificação foi feita manualmente e registrada em `docs/CASOS\_DE\_TESTE.md`.
 
 ## 9. Histórico de colaboração
 

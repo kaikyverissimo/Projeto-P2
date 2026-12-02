@@ -2,8 +2,8 @@ package locadorakaiky.devolucao;
 
 import java.util.List;
 
-import locadorakaiky.sistema.Locacao;
-import locadorakaiky.sistema.RegraNegocioException;
+import locadorakaiky.locacoes.Locacao;
+import locadorakaiky.excecoes.RegraNegocioException;
 import locadorakaiky.veiculos.Veiculo;
 
 /**

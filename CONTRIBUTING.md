@@ -89,10 +89,10 @@ As alterações realizadas durante o desenvolvimento foram registradas utilizand
 | RF02 | Antonio | `1518c01` | Implementado |
 | RF03 | Kleber | `[commit]` | Implementado |
 | RF04 | Kleber | `[commit]` | Implementado |
-| RF05 | Arthur | `[commit]` | Implementado |
-| RF06 | Arthur | `[commit]` | Implementado |
+| RF05 | Arthur | `b85602c` | Implementado |
+| RF06 | Arthur | `b85602c` | Implementado |
 | RF07 | Kayke | `[commit]` | Implementado |
-| Validações e exceções | Isaque | `d6acbece`, `8af874c9`, `0478c0fc` | Implementado |
+| Validações e exceções | Isaque | `d6acbece`, `8af874c9`, `0478c0fc`, `fa1ee684` | Implementado |
 
 ### 5.2 Responsabilidades individuais
 
@@ -132,6 +132,7 @@ As principais evidências registradas no histórico incluem:
 - Validações e exceções: `d6acbece`
 - Validações e exceções: `8af874c9`
 - Validações e exceções: `0478c0fc`
+- Validações e exceções: `fa1ee684`
 
 Os commits permitem rastrear as alterações realizadas no projeto e servem como evidência das contribuições dos integrantes.
 
